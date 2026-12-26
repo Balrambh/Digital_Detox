@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stillwater – Digital Detox Center</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    /* -------------------------------------------------
+       1. CSS VARIABLES – easy theming
+       ------------------------------------------------- */
+    :root {
+      --bg-light: #f5f7fa;
+      --text-dark: #2d3748;
+      --accent: #319795;
+      --accent-hover: #2c7a78;
+      --card-bg: #ffffff;
+      --border: #cbd5e0;
+      --white: #ffffff;
+      --footer-bg: #1a2027;
+      --footer-text: #a0a4a8;
+    }
+
+    /* -------------------------------------------------
+       2. Reset & base
+       ------------------------------------------------- */
+    * { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--bg-light);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    /* -------------------------------------------------
+       3. Layout utilities
+       ------------------------------------------------- */
+    .container {
+      max-width: 860px;
+      margin: auto;
+      padding: 0 1.5rem;
+      position: relative;
+    }
+    .section {
+      padding: 4rem 0;
+    }
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .grid-one {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    /* -------------------------------------------------
+       4. Header / Nav
+       ------------------------------------------------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--white);
+      box-shadow: 0 2px 6px rgba(0,0,0,.05);
+      z-index: 100;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 6rem;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .95rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent-hover); }
+
+    /* -------------------------------------------------
+       5. Hero / Main visual
+       ------------------------------------------------- */
+    .hero {
+      background: linear-gradient(rgba(49,151,149,.3), rgba(49,151,149,.3)),
+                      url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-top: 6rem;
+      border-radius: 0 0 2rem 2rem;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: .5rem;
+      color: var(--white);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #cfeef5;
+      max-width: 600px;
+    }
+
+    /* -------------------------------------------------
+       6. Schedule block
+       ------------------------------------------------- */
+    .schedule {
+      margin-top: 2rem;
+    }
+    .schedule h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .schedule-list {
+      list-style: none;
+    }
+    .schedule-list li {
+      margin:.4rem 0;
+      display: flex;
+      align-items: baseline;
+    }
+    .schedule-list strong {
+      min-width: 4rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* -------------------------------------------------
+       7. About / Why Stillwater
+       ------------------------------------------------- */
+    .about p { margin-bottom: 1rem; }
+    .features { margin-top: 2rem; }
+    .feature {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem;
+      text-align: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .feature:hover { transform: translateY(-4px); box-shadow: 0 6px 12px rgba(0,0,0,.08); }
+    .feature strong { display: block; margin-bottom: .4rem; color: var(--accent); }
+
+    /* -------------------------------------------------
+       8. Booking form
+       ------------------------------------------------- */
+    .booking {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: .4rem;
+      font-weight: 500;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: .6rem .8rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: .95rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: .6rem 1.4rem;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+
+    /* -------------------------------------------------
+       9. Footer
+       ------------------------------------------------- */
+    footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 2rem 0;
+      margin-top: 4rem;
+    }
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer p { font-size: .85rem; }
+    .social a {
+      margin-left: .5rem;
+      font-size: 1.2rem;
+      color: var(--footer-text);
+      transition: color .2s;
+    }
+    .social a:hover { color: var(--accent); }
+
+    /* -------------------------------------------------
+       10. RESPONSIVE tweaks
+       ------------------------------------------------- */
+    @media (max-width: 768px) {
+      .grid-two { grid-template-columns: 1fr; }
+      nav { flex-direction: column; height: auto; padding: 1rem 0; }
+      .nav-links { margin-top: .8rem; }
+      .hero { height: 45vh; }
+      footer .container { flex-direction: column; text-align: center; }
+    }
+
+    /* -------------------------------------------------
+       11. BACKGROUND ANIMATION (gradient)
+       ------------------------------------------------- */
+    .bg-anim {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(
+        45deg,
+        #e0f7fa,
+        #b2e0e5,
+        #80deea,
+        #4db6ac,
+        #26a69a,
+        #1e88e5
+      );
+      background-size: 1800% 1800%;
+      animation: gradientMove 20s ease infinite;
+    }
+    @keyframes gradientMove {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* -------------------------------------------------
+       12. THREAD ANIMATION (swaying line)
+       ------------------------------------------------- */
+    .thread {
+      position: absolute;
+      top: 50%; left: 10%;
+      width: 2px;
+      height: 30%;
+      background: var(--accent);
+      transform: rotate(-20deg);
+      animation: threadSway 4s ease-in-out infinite;
+      z-index: -1;
+    }
+    @keyframes threadSway {
+      0%   { transform: rotate(-20deg) translateX(0%); }
+      50%  { transform: rotate(-18deg) translateX(15%); }
+      100% { transform: rotate(-20deg) translateX(0%); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">Stillwater</a>
+        <ul class="nav-links">
+          <li><a href="#about">Why Stillwater</a></li>
+          <li><a href="#schedule">Daily Schedule</a></li>
+          <li><a href="#book">Book a Stay</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="bg-anim"></div>
+  <div class="thread"></div>
+
+  <section class="hero">
+    <div>
+      <h1>Stillwater – Digital Detox Center</h1>
+      <p>Walk, cook, read, talk and sleep without a single notification.  Re‑connect with yourself, your peers and the natural world.</p>
+    </div>
+  </section>
+
+  <section id="schedule" class="section">
+    <div class="container">
+      <h2 class="section-title">A day without screens</h2>
+
+      <div class="schedule">
+        <h3>6:30 am – Wake with the light</h3>
+        <p>Gentle yoga and breathing outdoors.</p>
+
+        <h3>9:00 am – Breakfast &amp; walk</h3>
+        <p>Breakfast together, then a slow walk among the trees.</p>
+
+        <h3>11:30 am – Workshops</h3>
+        <p>Pottery, gardening or journaling.</p>
+
+        <h3>3:00 pm – Free time</h3>
+        <p>Reading, napping or doing nothing at all.</p>
+
+        <h3>8:00 pm – Evening stories</h3>
+        <p>Stories and tea around the fire, then early sleep.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">Why Stillwater?</h2>
+      <p>Our lives are saturated with alerts, scroll‑streams and never‑ending notifications. Stillwater offers a structured, supportive environment where you can <strong>unplug completely</strong> and restore focus, creativity and genuine connection.</p>
+
+      <div class="features grid-one">
+        <div class="feature">
+          <strong>Locked phone box</strong><br>
+          Your device is secured with a tag bearing your name; family can reach you through the front desk at any hour.
+        </div>
+        <div class="feature">
+          <strong>Nature‑immersed</strong><br>
+          Quiet grounds with forest walks, a riverbank and a fire‑pit for evening stories.
+        </div>
+        <div class="feature">
+          <strong>Guided activities</strong><br>
+          Pottery, gardening, journaling, yoga and group reflection.
+        </div>
+        <div class="feature">
+          <strong>Flexible stays</strong><br>
+          Day‑pause, weekend‑reset or a full week of quiet.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="section">
+    <div class="container">
+      <form action="#" method="post" class="booking">
+        <h2>Book a stay</h2>
+
+        <div class="form-group">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" required placeholder="e.g. Maya Patel">
+        </div>
+
+        <div class="form-group">
+          <label for="program">Program</label>
+          <select id="program" name="program" required>
+            <option value="" disabled selected>— Choose a program —</option>
+            <option value="day-pause">Day pause – One day (lunch + 2 activities)</option>
+            <option value="weekend-reset">Weekend reset – Two nights (better sleep, nature walks, guided reflection)</option>
+            <option value="week-of-quiet">Week of quiet – Six nights (habit‑building + one‑to‑one coaching)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="arrival">Arrival date</label>
+          <input type="date" id="arrival" name="arrival" required>
+        </div>
+
+        <button type="submit" class="btn">Submit request</button>
+      </form>
+
+      <p class="small-print">We’ll keep your name and arrival date only for confirmation. We never share your data with third parties.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Stillwater Digital Detox Center</p>
+      <div class="social">
+        <a href="mailto:info@stillwaterdetox.com">📧</a>
+        <a href="tel:+1-555-123-4567">📞</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
